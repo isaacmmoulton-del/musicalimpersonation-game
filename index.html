@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Musical Impersonation</title>
+<meta name="claude:search" content="A musical theatre party game with a maroon circus look and a spinning ferris wheel. Sing Solo and Sing Together spin slot-machine reels to pick a show tune and the character to sing it as. Pop Quiz is musical theatre trivia with ten seconds per question. Also: karaoke randomiser, Broadway and West End quiz, singing game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5a0a1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Musicals">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--maroon:#6d0f24;--deep:#430614;--cream:#fff3d6;--gold:#ffc93c;--teal:#2ed3c6;--pink:#ff7fa8;--ink:#3a0511;--ok:#7be08a;--bad:#ff6b57;
+--show:Chango,"Arial Black",sans-serif;--c:var(--gold)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--maroon);color:var(--cream);font:500 17px/1.4 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+h1,h2,p{margin:0}h1:focus,h2:focus{outline:0}
+h1,h2{font:400 32px/1.08 var(--show);text-wrap:balance}
+
+/* turning big-top rays */
+.sky{position:fixed;inset:0;overflow:hidden;z-index:-1;background:var(--maroon)}
+.sky i{position:absolute;left:50%;top:36%;width:240vmax;height:240vmax;margin:-120vmax;border-radius:50%;background:repeating-conic-gradient(#7d142c 0 10deg,#610b1e 10deg 20deg);animation:turn 110s linear infinite}
+.sky::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 36%,#a3233f88,transparent 45%,#30030ecc 120%)}
+.sky b{position:absolute;bottom:-90px;width:34px;height:42px;border-radius:50% 50% 48% 48%;background:var(--c);animation:rise 17s linear infinite}
+.sky b::before{content:"";position:absolute;left:7px;top:7px;width:8px;height:12px;border-radius:50%;background:#fff9}
+.sky b::after{content:"";position:absolute;left:16px;top:42px;width:2px;height:40px;background:#fff3d655}
+
+#app{min-height:100%;display:flex;flex-direction:column;max-width:1100px;margin:auto;
+padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+
+/* home */
+.home{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.4vh,30px);text-align:center}
+.home h1{font-size:clamp(31px,6.6vw,60px);color:var(--gold);text-shadow:0 3px 0 #b3401d,0 7px 0 #30030e}
+.scene{width:auto;max-width:100%;height:clamp(200px,42vh,520px);overflow:visible}
+.wheel{animation:turn 26s linear infinite}
+.up{animation:turn 26s linear infinite reverse}
+.sway{animation:sway 2.6s ease-in-out infinite alternate}
+.bulb{animation:blink 1.2s steps(2,jump-none) infinite}
+.menu{display:grid;gap:12px;width:100%;max-width:430px}
+.ticket{display:flex;align-items:center;gap:16px;min-height:74px;padding:10px 32px;text-align:left;background:var(--c);color:var(--ink);font:400 23px/1.1 var(--show);
+-webkit-mask:radial-gradient(circle 13px at 0 50%,#0000 97%,#000) 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 97%,#000) 100%/51% 100% no-repeat;
+mask:radial-gradient(circle 13px at 0 50%,#0000 97%,#000) 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 97%,#000) 100%/51% 100% no-repeat;
+border-radius:12px;transition:transform .15s;animation:nudge 6s ease-in-out infinite}
+.ticket:nth-child(2){animation-delay:.35s}.ticket:nth-child(3){animation-delay:.7s}
+.ticket svg{width:44px;height:44px;flex:none}
+.ticket:active{transform:scale(.95)}
+.ticket:focus-visible{outline-offset:-8px;outline-color:var(--ink)}
+
+/* game screens */
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:clamp(10px,2vh,24px)}
+header h1{font-size:clamp(23px,5vw,42px);color:var(--c);text-align:center}
+.round{width:48px;height:48px;border-radius:50%;background:var(--deep);display:grid;place-items:center;flex:none}
+.round svg{width:24px;height:24px}
+.round:active{transform:scale(.9)}
+.play{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.2vh,26px);width:100%;max-width:900px;margin:auto}
+.board{background:var(--deep);border:9px dotted var(--gold);border-radius:30px;padding:clamp(12px,2.4vw,28px);animation:bulbs 1s steps(2,jump-none) infinite}
+.reels{display:grid;gap:clamp(8px,1.8vh,22px)}
+.lab{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:600}
+.lab button{min-height:44px;padding:0 10px;margin-right:-6px;color:var(--c);text-decoration:underline;text-underline-offset:4px}
+.win{position:relative;height:clamp(88px,14.5vh,190px);overflow:hidden;border-radius:14px;background:var(--cream);color:var(--ink)}
+.win::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#3a051155,transparent 22%,transparent 78%,#3a051155)}
+.cell{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;padding:6px 12px}
+.cell strong{font:400 clamp(20px,3.3vw,31px)/1.08 var(--show);text-wrap:balance}
+.cell strong.long{font-size:clamp(17px,2.7vw,25px)}
+.cell span{font-size:15px;line-height:1.2}
+.win.hit .cell strong{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+.tip{min-height:24px;margin-top:6px;font-size:16px;text-align:center;color:var(--c)}
+.three .win{height:clamp(74px,11.8vh,190px)}
+.big{align-self:center;min-height:66px;padding:12px 46px 16px;border-radius:40px;background:var(--c);color:var(--ink);font:400 26px/1 var(--show);box-shadow:0 7px 0 #0006;transition:transform .1s,box-shadow .1s}
+.big:not(:disabled){animation:beat 1.5s ease-in-out infinite}
+.big:active{transform:translateY(5px);box-shadow:0 2px 0 #0006}
+button:disabled{opacity:.55;cursor:default}
+@media(min-width:700px) and (min-height:560px){
+ .reels{grid-template-columns:repeat(2,1fr)}
+ .reels.three>:first-child{grid-column:1/-1}
+ .win,.three .win{height:clamp(130px,20vh,200px)}
+ .ticket{font-size:26px;min-height:92px}
+ .menu{max-width:960px;grid-template-columns:repeat(3,1fr)}
+ .ticket{flex-direction:column;justify-content:center;text-align:center;gap:8px;padding-block:18px}
+ .ticket svg{width:58px;height:58px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .home{display:grid;grid-template-columns:1fr 1fr;align-content:center}.home h1{grid-row:1;grid-column:2;font-size:min(4.4vw,40px)}.scene{grid-row:1/3;height:86vh}.ticket{min-height:58px}
+ .reels{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column}
+}
+
+/* quiz */
+.quiz{text-align:center}
+.info{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:18px}
+.clock{font:400 38px/1 var(--show);width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--ink)}
+.low .clock{background:var(--bad);animation:beat .5s ease-in-out infinite}
+.bar{height:14px;margin:12px 0 18px;border-radius:9px;background:#7d142c;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--c);transform-origin:0 0}
+.low .bar i{background:var(--bad)}
+.quiz h2{font-size:clamp(21px,3.7vw,34px);min-height:3.3em;display:grid;place-content:center}
+.answers{display:grid;gap:10px}
+.answers button{min-height:58px;padding:8px 18px;border-radius:16px;background:var(--cream);color:var(--ink);font-weight:600;font-size:18px;line-height:1.2;box-shadow:0 5px 0 #0006;animation:in .35s backwards}
+.answers button:nth-child(2){animation-delay:.06s}.answers button:nth-child(3){animation-delay:.12s}.answers button:nth-child(4){animation-delay:.18s}
+.answers button:disabled{opacity:.45}
+.answers .right:disabled{background:var(--ok);opacity:1;animation:pop .5s}
+.answers .wrong:disabled{background:var(--bad);opacity:1;animation:shake .4s}
+.fact{min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.fact strong{font:400 22px/1.2 var(--show);color:var(--c)}
+.score{font:400 clamp(70px,16vw,130px)/1 var(--show);color:var(--c)}
+.stars{display:flex;justify-content:center;gap:8px;margin:14px 0}
+.stars svg{width:58px;height:58px;animation:pop .6s backwards}
+.stars svg:nth-child(2){animation-delay:.25s}.stars svg:nth-child(3){animation-delay:.5s}
+.intro{padding:clamp(18px,5vh,54px) 8px;display:grid;gap:14px;justify-items:center;font-size:19px}
+.intro p{max-width:34ch}
+@media(min-width:700px),(orientation:landscape){.answers{grid-template-columns:1fr 1fr}}
+.conf{position:fixed;width:11px;height:16px;pointer-events:none;z-index:5;left:0;top:0}
+.sr{position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes blink{from{opacity:1}to{opacity:.35}}
+@keyframes bulbs{from{border-color:var(--gold)}to{border-color:#ff8a3c}}
+@keyframes rise{from{transform:translate(0,0)}50%{transform:translate(30px,-60vh)}to{transform:translate(-10px,-125vh)}}
+@keyframes nudge{0%,12%,100%{transform:none}3%{transform:rotate(-2deg) scale(1.03)}6%{transform:rotate(2deg) scale(1.03)}9%{transform:rotate(-1deg)}}
+@keyframes beat{50%{transform:scale(1.05)}}
+@keyframes pop{from{transform:scale(.5)}}
+@keyframes in{from{transform:translateY(24px);opacity:0}}
+@keyframes shake{25%{transform:translateX(-9px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sky b{display:none}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i>
+<b style="left:6%;--c:#ffc93c;animation-delay:-3s"></b><b style="left:88%;--c:#2ed3c6;animation-delay:-10s"></b><b style="left:73%;--c:#ff7fa8;animation-duration:22s"></b><b style="left:20%;--c:#ff8a3c;animation-duration:24s;animation-delay:-14s"></b></div>
+<main id="app"></main>
+<div id="live" class="sr" aria-live="polite"></div>
+<script src="data.js"></script>
+<script>
+{
+const app = document.getElementById('app'), live = document.getElementById('live');
+const $ = (s, r = app) => r.querySelector(s), $$ = (s, r = app) => [...r.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const store = {
+  get(k){ try { return localStorage.getItem(k) } catch { return null } },
+  set(k, v){ try { localStorage.setItem(k, v) } catch {} }
+};
+const shuffle = a => { a = [...a]; for (let i = a.length; i > 1;) { const j = Math.random() * i-- | 0; [a[i], a[j]] = [a[j], a[i]] } return a };
+
+/* ---------- sound ---------- */
+let muted = store.get('muted') === '1', ac;
+function wake(){ if (muted) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume() } catch {} }
+addEventListener('pointerdown', wake); addEventListener('click', wake, true);
+function note(f, at = 0, len = .12, type = 'triangle', vol = .16){
+  if (muted || !ac || ac.state !== 'running') return;
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
+  o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len);
+}
+const tada = () => [523, 659, 784, 1047].forEach((f, i) => note(f, i * .09, i === 3 ? .5 : .14));
+const sad = () => { note(220, 0, .2, 'sawtooth', .08); note(165, .2, .4, 'sawtooth', .08) };
+
+/* ---------- drawings ---------- */
+const mic = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-5 0h10l-3 27h-4z"/><circle cy="-6" r="10"/><path d="M-9-2h18" stroke="var(--c)" stroke-width="2.5"/></g>`;
+const icon = {
+  solo: `<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${mic(27, 18, 28)}</svg>`,
+  together: `<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${mic(13, 18, -22)}${mic(35, 18, 22)}</svg>`,
+  quiz: `<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 4a15 15 0 0 0-8 27.500V36h16v-4.500A15 15 0 0 0 24 4zM17 38.500h14V41H17zM20 43h8l-2 3h-4z"/><path d="M19.500 16a4.500 4.500 0 1 1 6.500 4q-2 1-2 3.500M24 27v.5" fill="none" stroke="var(--c)" stroke-width="3" stroke-linecap="round"/></svg>`,
+  back: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>`,
+  sound: () => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/>${muted ? '<path d="M16 9l5 6M21 9l-5 6"/>' : '<path d="M16 9q2 3 0 6M19 6q4 6 0 12"/>'}</svg>`
+};
+const star = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21.100l1.400-7L2 9.300l7-.8z" fill="${on ? 'var(--gold)' : '#7d142c'}"/></svg>`;
+
+function wheel(){
+  const n = 10, R = 128, cols = ['#ffc93c', '#2ed3c6', '#ff7fa8', '#ff8a3c', '#fff3d6'];
+  const at = (i, r, m = n) => { const a = i / m * Math.PI * 2; return [(Math.cos(a) * r).toFixed(1), (Math.sin(a) * r).toFixed(1)] };
+  const idx = [...Array(n).keys()];
+  const spokes = idx.map(i => { const [x, y] = at(i, R); return `<path d="M0 0L${x} ${y}"/>` }).join('');
+  const bulbs = [...Array(30).keys()].map(i => { const [x, y] = at(i, R, 30); return `<circle class="bulb" cx="${x}" cy="${y}" r="3.600" style="animation-delay:${i % 2 * -.6}s"/>` }).join('');
+  const cars = idx.map(i => { const [x, y] = at(i, R), c = cols[i % 5]; return `<g transform="translate(${x} ${y})"><g class="up"><g class="sway" style="animation-delay:${-i * .5}s">
+    <path d="M0 0V10" stroke="#fff3d6" stroke-width="3"/><circle cx="-6" cy="22" r="5" fill="#f2b48c"/><circle cx="7" cy="21" r="5" fill="#8a4b32"/>
+    <path d="M-19 16Q0-3 19 16z" fill="${c}"/><path d="M-6 8Q0 4 6 8l2 8H-8z" fill="#fff8"/><path d="M-17 15v14M17 15v14" stroke="${c}" stroke-width="3"/>
+    <path d="M-19 27h38q-1 17-13 17H-6Q-18 44-19 27z" fill="${c}"/><path d="M5 27h14q-1 17-13 17H1Q6 40 5 27z" fill="#3a051133"/><circle r="4" fill="#fff3d6"/></g></g></g>` }).join('');
+  const tent = (x, s, c) => `<g transform="translate(${x} 352) scale(${s})"><path d="M0-112v-20" stroke="#fff3d6" stroke-width="3"/><path d="M0-132l22 7-22 8z" fill="${c}"/>
+    <path d="M-58-54h116l-8 54H-50z" fill="#fff3d6"/><path d="M-58-54h23l4 54h-19zM-12-54h24l3 54h-30zM35-54h23l-8 54H31z" fill="${c}"/><path d="M-13 0Q-11-32 0-38 11-32 13 0z" fill="#30030e"/>
+    <path d="M0-114Q-14-76-66-56H66Q14-76 0-114z" fill="#fff3d6"/><path d="M0-114Q-14-76-66-56h28Q-8-76 0-114zM0-114Q-6-76-14-56h28Q6-76 0-114zM0-114Q14-76 66-56H38Q8-76 0-114z" fill="${c}"/>
+    <path d="M0-114Q14-76 66-56l-8 56H24q8-60-24-114z" fill="#3a051133"/><path d="M-66-56${'q8.250 13 16.500 0'.repeat(8)}z" fill="#ffc93c"/></g>`;
+  return `<svg class="scene" viewBox="0 0 440 376" role="img" aria-label="A spinning ferris wheel between two circus tents">
+    <ellipse cx="220" cy="354" rx="226" ry="20" fill="#30030e"/>
+    <path d="M220 164L158 352M220 164L282 352M181 282h78" stroke="#c9782a" stroke-width="11" stroke-linecap="round"/>
+    <path d="M222 164L284 352" stroke="#8e4a1c" stroke-width="4"/>
+    <g transform="translate(220 164)"><g class="wheel"><g stroke="#ffdf8f" stroke-width="3" fill="none">${spokes}<circle r="${R}" stroke-width="6"/><circle r="104"/><circle r="50"/></g>
+      <g fill="#fffbe9">${bulbs}</g>${cars}<circle r="21" fill="#e2364f"/><path d="M0-15l4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z" fill="#ffc93c"/></g></g>
+    ${tent(62, .92, '#e2364f')}${tent(382, .8, '#1f9f9a')}</svg>`;
+}
+
+/* ---------- confetti ---------- */
+function confetti(n = 60){
+  if (calm.matches) return;
+  const cols = ['#ffc93c', '#2ed3c6', '#ff7fa8', '#ff8a3c', '#fff3d6'], w = innerWidth, h = innerHeight;
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('i'); e.className = 'conf'; e.style.background = cols[i % 5]; document.body.append(e);
+    const x = w / 2 + (Math.random() - .5) * 120, dx = (Math.random() - .5) * w * 1.1, up = h * (.15 + Math.random() * .4), r = Math.random() * 1400 - 700;
+    e.animate([{ transform: `translate(${x}px,${h * .55}px)`, easing: 'cubic-bezier(.1,.7,.4,1)' },
+      { transform: `translate(${x + dx * .7}px,${h * .55 - up}px) rotate(${r / 2}deg)`, offset: .35, easing: 'cubic-bezier(.5,0,.9,.6)' },
+      { transform: `translate(${x + dx}px,${h + 40}px) rotate(${r}deg)` }], { duration: 1700 + Math.random() * 1000, fill: 'both' });
+    setTimeout(() => e.remove(), 2800);
+  }
+}
+
+/* ---------- screens ---------- */
+const NAMES = { solo: 'Sing Solo', together: 'Sing Together', quiz: 'Pop Quiz' };
+const COLS = { solo: 'var(--gold)', together: 'var(--teal)', quiz: 'var(--pink)' };
+let leave = () => {};
+const head = id => `<header><button class="round" id="back" aria-label="Back to home">${icon.back}</button><h1 tabindex="-1">${NAMES[id]}</h1><button class="round" id="mute"></button></header>`;
+function wireHead(){
+  $('#back').onclick = () => { location.hash = '' };
+  const m = $('#mute'), draw = () => { m.innerHTML = icon.sound(); m.setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off') };
+  m.onclick = () => { muted = !muted; store.set('muted', muted ? '1' : '0'); draw(); wake(); note(660) };
+  draw();
+}
+function home(){
+  app.style.removeProperty('--c');
+  app.innerHTML = `<div class="home"><h1 tabindex="-1">Musical Impersonation</h1>${wheel()}<nav class="menu" aria-label="Games">${
+    Object.keys(NAMES).map(k => `<button class="ticket" id="go-${k}" style="--c:${COLS[k]}">${icon[k]}${NAMES[k]}</button>`).join('')}</nav></div>`;
+  Object.keys(NAMES).forEach(k => $('#go-' + k).onclick = () => { note(700); note(930, .08); location.hash = k });
+}
+
+/* Decks deal every card once before any repeats, and are kept between visits to a screen. */
+const decks = new Map();
+function deal(list, ok = () => true){
+  let d = decks.get(list);
+  if (!d || !d.some(ok)) d = shuffle(list);
+  decks.set(list, d);
+  return d.splice(d.findIndex(ok), 1)[0];
+}
+const cell = ([t, s]) => `<div class="cell"><strong class="${t.length > 24 ? 'long' : ''}">${t}</strong><span>${s}</span></div>`;
+
+function sing(id){
+  const duet = id === 'together', songs = duet ? DUET_SONGS : SOLO_SONGS;
+  const reels = duet ? ['Your duet', 'Singer one, sing it as', 'Singer two, sing it as'] : ['Your song', 'Sing it as'];
+  const now = reels.map(() => null);
+  let alive = true, first = true;
+  app.innerHTML = head(id) + `<div class="play"><div class="board"><div class="reels ${duet ? 'three' : ''}">${reels.map((l, i) =>
+    `<section><div class="lab"><span>${l}</span><button id="swap${i}" aria-label="Change: ${l}" hidden>Change</button></div><div class="win">${
+      cell(i ? ['?', 'Which character?'] : ['?', 'Which musical?'])}</div>${i ? '<p class="tip"></p>' : ''}</section>`).join('')}</div></div>
+    <button class="big" id="spin">Spin</button></div>`;
+  wireHead();
+  const secs = $$('section'), spin = $('#spin');
+
+  function pick(i){
+    // A character never lands on a song from their own show, and two singers never match.
+    if (i === 0) return deal(songs, s => !now.some((c, j) => j && c && c[1] === s[1]));
+    return deal(CHARACTERS, c => c[1] !== now[0][1] && !now.includes(c));
+  }
+  function roll(which){
+    const all = which.length === now.length;
+    if (all) now.fill(null);
+    which.forEach(i => { now[i] = null; now[i] = pick(i) });
+    const btns = [spin, ...$$('.lab button')]; btns.forEach(b => b.disabled = true);
+    which.forEach((i, k) => {
+      const win = $('.win', secs[i]), tip = $('.tip', secs[i]), ms = calm.matches ? 0 : 1500 + k * 850;
+      if (tip) tip.textContent = '';
+      win.classList.remove('hit');
+      if (ms) {
+        const n = 16 + k * 8, old = win.innerHTML, h = win.clientHeight;
+        win.innerHTML = `<div style="height:100%" aria-hidden="true">${old}${shuffle(i ? CHARACTERS : songs).slice(0, n).map(cell).join('')}${cell(now[i])}</div>`;
+        win.firstChild.animate([{ transform: 'none' }, { transform: `translateY(${-h * (n + 1)}px)` }], { duration: ms, easing: 'cubic-bezier(.25,.6,.15,1)', fill: 'both' });
+        for (let t = 0, g = 60; t < ms - 150; t += g, g *= 1.09) if (k === which.length - 1) setTimeout(() => alive && note(380 + Math.random() * 90, 0, .04, 'square', .05), t);
+      }
+      setTimeout(() => {
+        if (!alive) return;
+        win.innerHTML = cell(now[i]); win.classList.add('hit');
+        if (tip) tip.textContent = now[i][2];
+        note(520 + i * 130, 0, .25);
+        if (k < which.length - 1) return;
+        tada(); if (all) confetti();
+        btns.forEach(b => { b.disabled = false; b.hidden = false });
+        if (first) { first = false; spin.textContent = 'Spin again' }
+        live.textContent = `Sing ${now[0][0]} from ${now[0][1]} as ${now.slice(1).map(c => c[0]).join(' and ')}`;
+      }, ms);
+    });
+  }
+  spin.onclick = () => roll(now.map((_, i) => i));
+  reels.forEach((_, i) => $('#swap' + i).onclick = () => roll([i]));
+  leave = () => { alive = false };
+}
+
+function quiz(){
+  const LIMIT = 10000, ROUND = 10;
+  let timer, qs, at, score, open = false;
+  app.innerHTML = head('quiz') + '<div class="play quiz"></div>';
+  wireHead();
+  const box = $('.play'), best = () => +store.get('best') || 0;
+  leave = () => clearInterval(timer);
+
+  function intro(){
+    box.innerHTML = `<div class="board intro"><h2 style="min-height:0">Ready for the spotlight?</h2><p>${ROUND} questions about musicals. You have 10 seconds to answer each one.</p>${
+      best() ? `<p>Your best score is ${best()} out of ${ROUND}.</p>` : ''}</div><button class="big" id="start">Start</button>`;
+    $('#start').onclick = start;
+  }
+  function start(){ qs = Array.from({ length: ROUND }, () => null).reduce(a => [...a, deal(QUIZ, q => !a.includes(q))], []); at = score = 0; ask() }
+  function ask(){
+    const [q, right, wrong] = qs[at], opts = shuffle([right, ...wrong]);
+    box.innerHTML = `<div class="board" id="qb"><div class="info"><span>Question ${at + 1} of ${ROUND}</span><span class="clock" role="timer" aria-live="off">10</span><span>Score ${score}</span></div>
+      <div class="bar"><i></i></div><h2 tabindex="-1">${q}</h2></div><div class="answers">${opts.map((o, i) => `<button id="a${i}">${o}</button>`).join('')}</div><div class="fact"></div>`;
+    const btns = $$('.answers button'), clock = $('.clock'), bar = $('.bar i'), qb = $('#qb'), end = performance.now() + LIMIT;
+    let shown = 10; open = true;
+    const run = bar.animate([{ transform: 'none' }, { transform: 'scaleX(0)' }], { duration: LIMIT, fill: 'both' });
+    $('h2').focus({ preventScroll: true }); scrollTo(0, 0);
+    function finish(b){
+      if (!open) return;
+      if (performance.now() >= end) b = null;
+      open = false; clearInterval(timer); run.pause(); qb.classList.remove('low');
+      const good = !!b && b.textContent === right;
+      btns.forEach(x => { x.disabled = true; if (x.textContent === right) x.classList.add('right'); else if (x === b) x.classList.add('wrong') });
+      if (good) { score++; tada(); confetti(30) } else sad();
+      if (!b) clock.textContent = 0;
+      $('.info').lastElementChild.textContent = `Score ${score}`;
+      const f = $('.fact'), msg = good ? 'Bravo!' : b ? 'Not quite!' : 'Time is up!';
+      f.innerHTML = `<strong>${msg}</strong><p>${qs[at][3]}</p>`;
+      const nx = document.createElement('button'); nx.className = 'big'; nx.id = 'next'; nx.textContent = at + 1 < ROUND ? 'Next' : 'See my score';
+      nx.onclick = () => { at++; at < ROUND ? ask() : done() };
+      box.append(nx); nx.focus({ preventScroll: true }); nx.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+      live.textContent = `${msg} The answer is ${right}. ${qs[at][3]}`;
+    }
+    btns.forEach(b => b.onclick = () => finish(b));
+    timer = setInterval(() => {
+      const left = Math.max(0, Math.ceil((end - performance.now()) / 1000));
+      if (left !== shown) { shown = left; clock.textContent = left; if (left && left <= 3) { qb.classList.add('low'); note(880, 0, .09, 'square', .07) } }
+      if (!left) finish(null);
+    }, 80);
+  }
+  function done(){
+    const record = score > best(); if (record) store.set('best', score);
+    const n = score >= 9 ? 3 : score >= 6 ? 2 : score >= 3 ? 1 : 0;
+    box.innerHTML = `<div class="board"><h2 tabindex="-1" style="min-height:0">${['Back to rehearsals', 'Promising understudy', 'Leading role', 'Standing ovation'][n]}</h2>
+      <div class="stars">${[1, 2, 3].map(i => star(i <= n)).join('')}</div><p class="score">${score}/${ROUND}</p><p>${record ? 'That is your new best score!' : `Your best score is ${best()} out of ${ROUND}.`}</p></div>
+      <button class="big" id="again">Play again</button>`;
+    $('#again').onclick = start; $('h2').focus({ preventScroll: true }); scrollTo(0, 0);
+    if (n) { tada(); confetti(n * 40) }
+  }
+  intro();
+}
+
+function route(e){
+  leave(); leave = () => {}; live.textContent = ''; document.querySelectorAll('.conf').forEach(c => c.remove());
+  const id = location.hash.slice(1);
+  if (NAMES[id]) { app.style.setProperty('--c', COLS[id]); id === 'quiz' ? quiz() : sing(id) } else home();
+  scrollTo(0, 0);
+  if (e) $('h1').focus({ preventScroll: true });
+}
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>

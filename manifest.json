@@ -1,0 +1,9 @@
+{
+  "name": "Musical Impersonation",
+  "short_name": "Musicals",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#6d0f24",
+  "theme_color": "#5a0a1c",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}
