@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Musical Impersonation</title>
-<meta name="claude:search" content="A musical theatre party game with a maroon circus look and a spinning ferris wheel. Sing Solo and Sing Together spin slot-machine reels to pick a show tune and the character to sing it as. Pop Quiz is musical theatre trivia with ten seconds per question. Also: karaoke randomiser, Broadway and West End quiz, singing game.">
+<meta name="claude:search" content="A musical theatre party game with a velvet theatre look and an animated singer on stage. Sing Solo and Sing Together spin slot-machine reels to pick a show tune and the character to sing it as. Pop Quiz is musical theatre trivia with ten seconds per question. Also: karaoke randomiser, Broadway and West End quiz, singing game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#5a0a1c">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,10 +13,10 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<link href="https://fonts.googleapis.com/css2?family=Chango&family=Fredoka:wght@500;600&display=swap" rel="stylesheet" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Fredoka:wght@500;600&display=swap" rel="stylesheet" crossorigin>
 <style>
 :root{color-scheme:dark;--maroon:#6d0f24;--deep:#430614;--cream:#fff3d6;--gold:#ffc93c;--teal:#2ed3c6;--pink:#ff7fa8;--ink:#3a0511;--ok:#7be08a;--bad:#ff6b57;
---show:Chango,"Arial Black",sans-serif;--c:var(--gold)}
+--show:Limelight,"Bodoni 72","Didot",serif;--c:var(--gold)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--maroon);color:var(--cream);font:500 17px/1.4 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;touch-action:manipulation}
@@ -25,25 +25,31 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 h1,h2,p{margin:0}h1:focus,h2:focus{outline:0}
 h1,h2{font:400 32px/1.08 var(--show);text-wrap:balance}
 
-/* turning big-top rays */
-.sky{position:fixed;inset:0;overflow:hidden;z-index:-1;background:var(--maroon)}
-.sky i{position:absolute;left:50%;top:36%;width:240vmax;height:240vmax;margin:-120vmax;border-radius:50%;background:repeating-conic-gradient(#7d142c 0 10deg,#610b1e 10deg 20deg);animation:turn 110s linear infinite}
-.sky::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 36%,#a3233f88,transparent 45%,#30030ecc 120%)}
-.sky b{position:absolute;bottom:-90px;width:34px;height:42px;border-radius:50% 50% 48% 48%;background:var(--c);animation:rise 17s linear infinite}
-.sky b::before{content:"";position:absolute;left:7px;top:7px;width:8px;height:12px;border-radius:50%;background:#fff9}
-.sky b::after{content:"";position:absolute;left:16px;top:42px;width:2px;height:40px;background:#fff3d655}
+/* velvet curtain, sweeping spotlights, drifting notes */
+.sky{position:fixed;inset:0;overflow:hidden;z-index:-1;background:repeating-linear-gradient(90deg,#4d0a1d 0,#7d1530 26px,#8d1b38 38px,#6b1029 56px,#4d0a1d 84px)}
+.sky::before{content:"";position:absolute;inset:0;background:linear-gradient(#22031099,#22031033 40%,#220310dd)}
+.sky i{position:absolute;top:-12vh;left:4%;width:46vmax;height:135vh;transform-origin:50% 0;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);background:linear-gradient(#ffe9b060,#ffe9b000 88%);animation:sweep 9s ease-in-out infinite alternate}
+.sky i+i{left:auto;right:4%;background:linear-gradient(#ff9fc060,#ff9fc000 88%);animation-duration:12s;animation-direction:alternate-reverse}
+.sky b{position:absolute;bottom:-90px;font:400 46px/1 "Apple Symbols","Segoe UI Symbol",sans-serif;color:var(--c);opacity:.75;animation:rise 17s linear infinite}
 
 #app{min-height:100%;display:flex;flex-direction:column;max-width:1100px;margin:auto;
 padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 
 /* home */
 .home{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.4vh,30px);text-align:center}
-.home h1{font-size:clamp(31px,6.6vw,60px);color:var(--gold);text-shadow:0 3px 0 #b3401d,0 7px 0 #30030e}
+.home h1{font-size:clamp(31px,6.6vw,60px);color:var(--gold);text-shadow:0 3px 0 #22030f}
 .scene{width:auto;max-width:100%;height:clamp(200px,42vh,520px);overflow:visible}
-.wheel{animation:turn 26s linear infinite}
-.up{animation:turn 26s linear infinite reverse}
-.sway{animation:sway 2.6s ease-in-out infinite alternate}
+.scene g,.scene ellipse{transform-box:view-box}
 .bulb{animation:blink 1.2s steps(2,jump-none) infinite}
+.drape{transform-box:fill-box!important;transform:scaleX(.3);animation:open 1.9s cubic-bezier(.6,0,.2,1)}
+.drape.r{transform-origin:100% 0}
+.beam{animation:beam 4.5s ease-in-out infinite alternate}.beam.two{animation-duration:6s;animation-direction:alternate-reverse}
+.body{animation:sway 1.6s ease-in-out infinite alternate}
+.face{animation:sway 1.6s ease-in-out -.5s infinite alternate}
+.arm{animation:wave 1.6s ease-in-out infinite alternate}
+.mouth{animation:sing .8s ease-in-out infinite alternate}
+.note{opacity:0;animation:float 4.5s ease-out infinite}
+.head{animation:bop .8s ease-in-out infinite alternate}
 .menu{display:grid;gap:12px;width:100%;max-width:430px}
 .ticket{display:flex;align-items:center;gap:16px;min-height:74px;padding:10px 32px;text-align:left;background:var(--c);color:var(--ink);font:400 23px/1.1 var(--show);
 -webkit-mask:radial-gradient(circle 13px at 0 50%,#0000 97%,#000) 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 97%,#000) 100%/51% 100% no-repeat;
@@ -119,8 +125,14 @@ button:disabled{opacity:.55;cursor:default}
 .conf{position:fixed;width:11px;height:16px;pointer-events:none;z-index:5;left:0;top:0}
 .sr{position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-@keyframes turn{to{transform:rotate(360deg)}}
-@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes sweep{from{transform:rotate(-16deg)}to{transform:rotate(18deg)}}
+@keyframes beam{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes wave{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+@keyframes sing{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
+@keyframes bop{from{transform:translateY(5px)}to{transform:translateY(-3px)}}
+@keyframes open{from{transform:scaleX(1.02)}}
+@keyframes float{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}75%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.15) rotate(14deg);opacity:0}}
 @keyframes blink{from{opacity:1}to{opacity:.35}}
 @keyframes bulbs{from{border-color:var(--gold)}to{border-color:#ff8a3c}}
 @keyframes rise{from{transform:translate(0,0)}50%{transform:translate(30px,-60vh)}to{transform:translate(-10px,-125vh)}}
@@ -129,12 +141,12 @@ button:disabled{opacity:.55;cursor:default}
 @keyframes pop{from{transform:scale(.5)}}
 @keyframes in{from{transform:translateY(24px);opacity:0}}
 @keyframes shake{25%{transform:translateX(-9px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sky b{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sky b{display:none}.note{opacity:1;transform:translate(var(--x),var(--y))}}
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><i></i>
-<b style="left:6%;--c:#ffc93c;animation-delay:-3s"></b><b style="left:88%;--c:#2ed3c6;animation-delay:-10s"></b><b style="left:73%;--c:#ff7fa8;animation-duration:22s"></b><b style="left:20%;--c:#ff8a3c;animation-duration:24s;animation-delay:-14s"></b></div>
+<div class="sky" aria-hidden="true"><i></i><i></i>
+<b style="left:5%;--c:#ffc93c;animation-delay:-3s">&#9834;</b><b style="left:88%;--c:#2ed3c6;animation-delay:-10s">&#9835;</b><b style="left:73%;--c:#ff7fa8;animation-duration:22s">&#9834;</b><b style="left:20%;--c:#ff9d5c;animation-duration:24s;animation-delay:-14s">&#9835;</b></div>
 <main id="app"></main>
 <div id="live" class="sr" aria-live="polite"></div>
 <script src="data.js"></script>
@@ -173,27 +185,49 @@ const icon = {
 };
 const star = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21.100l1.400-7L2 9.300l7-.8z" fill="${on ? 'var(--gold)' : '#7d142c'}"/></svg>`;
 
-function wheel(){
-  const n = 10, R = 128, cols = ['#ffc93c', '#2ed3c6', '#ff7fa8', '#ff8a3c', '#fff3d6'];
-  const at = (i, r, m = n) => { const a = i / m * Math.PI * 2; return [(Math.cos(a) * r).toFixed(1), (Math.sin(a) * r).toFixed(1)] };
-  const idx = [...Array(n).keys()];
-  const spokes = idx.map(i => { const [x, y] = at(i, R); return `<path d="M0 0L${x} ${y}"/>` }).join('');
-  const bulbs = [...Array(30).keys()].map(i => { const [x, y] = at(i, R, 30); return `<circle class="bulb" cx="${x}" cy="${y}" r="3.600" style="animation-delay:${i % 2 * -.6}s"/>` }).join('');
-  const cars = idx.map(i => { const [x, y] = at(i, R), c = cols[i % 5]; return `<g transform="translate(${x} ${y})"><g class="up"><g class="sway" style="animation-delay:${-i * .5}s">
-    <path d="M0 0V10" stroke="#fff3d6" stroke-width="3"/><circle cx="-6" cy="22" r="5" fill="#f2b48c"/><circle cx="7" cy="21" r="5" fill="#8a4b32"/>
-    <path d="M-19 16Q0-3 19 16z" fill="${c}"/><path d="M-6 8Q0 4 6 8l2 8H-8z" fill="#fff8"/><path d="M-17 15v14M17 15v14" stroke="${c}" stroke-width="3"/>
-    <path d="M-19 27h38q-1 17-13 17H-6Q-18 44-19 27z" fill="${c}"/><path d="M5 27h14q-1 17-13 17H1Q6 40 5 27z" fill="#3a051133"/><circle r="4" fill="#fff3d6"/></g></g></g>` }).join('');
-  const tent = (x, s, c) => `<g transform="translate(${x} 352) scale(${s})"><path d="M0-112v-20" stroke="#fff3d6" stroke-width="3"/><path d="M0-132l22 7-22 8z" fill="${c}"/>
-    <path d="M-58-54h116l-8 54H-50z" fill="#fff3d6"/><path d="M-58-54h23l4 54h-19zM-12-54h24l3 54h-30zM35-54h23l-8 54H31z" fill="${c}"/><path d="M-13 0Q-11-32 0-38 11-32 13 0z" fill="#30030e"/>
-    <path d="M0-114Q-14-76-66-56H66Q14-76 0-114z" fill="#fff3d6"/><path d="M0-114Q-14-76-66-56h28Q-8-76 0-114zM0-114Q-6-76-14-56h28Q6-76 0-114zM0-114Q14-76 66-56H38Q8-76 0-114z" fill="${c}"/>
-    <path d="M0-114Q14-76 66-56l-8 56H24q8-60-24-114z" fill="#3a051133"/><path d="M-66-56${'q8.250 13 16.500 0'.repeat(8)}z" fill="#ffc93c"/></g>`;
-  return `<svg class="scene" viewBox="0 0 440 376" role="img" aria-label="A spinning ferris wheel between two circus tents">
-    <ellipse cx="220" cy="354" rx="226" ry="20" fill="#30030e"/>
-    <path d="M220 164L158 352M220 164L282 352M181 282h78" stroke="#c9782a" stroke-width="11" stroke-linecap="round"/>
-    <path d="M222 164L284 352" stroke="#8e4a1c" stroke-width="4"/>
-    <g transform="translate(220 164)"><g class="wheel"><g stroke="#ffdf8f" stroke-width="3" fill="none">${spokes}<circle r="${R}" stroke-width="6"/><circle r="104"/><circle r="50"/></g>
-      <g fill="#fffbe9">${bulbs}</g>${cars}<circle r="21" fill="#e2364f"/><path d="M0-15l4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z" fill="#ffc93c"/></g></g>
-    ${tent(62, .92, '#e2364f')}${tent(382, .8, '#1f9f9a')}</svg>`;
+function stage(){
+  const arch = 'M34 342V172A186 150 0 0 1 406 172V342';
+  const folds = 'M0 0H186V342H0z', stripes = [0, 1, 2, 3, 4, 5].map(i => `<path d="M${i * 31} 0h12v342h-12z" fill="#e2405c"/><path d="M${i * 31 + 20} 0h11v342h-11z" fill="#8a1230"/>`).join('');
+  const drape = side => `<g transform="translate(${side ? 220 : 34} 0)"><g class="drape ${side ? 'r' : ''}"><path d="${folds}" fill="#bd2443"/>${stripes}</g></g>`;
+  const swags = [0, 1, 2, 3].map(i => `<g transform="translate(${34 + i * 93} 0)"><path d="M0 0H93V74Q46 122 0 74z" fill="#d43352"/><path d="M12 0Q16 70 46 84 76 70 81 0H64Q62 50 46 58 31 50 29 0z" fill="#9c1836"/><path d="M0 74Q46 122 93 74" fill="none" stroke="#ffc93c" stroke-width="6"/></g>`).join('');
+  const stars = [[120, 150], [150, 118], [182, 160], [262, 128], [300, 158], [322, 196], [112, 210], [278, 200], [160, 206]].map(([x, y], i) => `<path class="bulb" style="animation-delay:${-i * .27}s" d="M${x} ${y - 6}l1.800 4.200 4.200 1.800-4.200 1.800-1.800 4.200-1.800-4.200-4.200-1.800 4.200-1.800z" fill="#ffe9b0"/>`).join('');
+  const one = '<path d="M7-34v28" stroke="currentColor" stroke-width="4"/><path d="M7-36q3 9 14 11-3 6-14 2z" fill="currentColor"/><ellipse rx="9" ry="7" cy="-4" transform="rotate(-18)" fill="currentColor"/>';
+  const two = '<path d="M6-32v26M28-37v26" stroke="currentColor" stroke-width="4"/><path d="M4-34l26-6v9L4-25z" fill="currentColor"/><ellipse cx="-1" cy="-4" rx="8" ry="6" fill="currentColor"/><ellipse cx="21" cy="-9" rx="8" ry="6" fill="currentColor"/>';
+  const notes = [['#ffc93c', -120, -120], ['#ff9fc0', -60, -170], ['#2ed3c6', 40, -190], ['#fff3d6', -150, -60], ['#ff9d5c', 130, -160]].map(([c, x, y], i) =>
+    `<g transform="translate(172 170)"><g class="note" style="color:${c};--x:${x}px;--y:${y}px;animation-delay:${-i * .9}s">${i % 2 ? two : one}</g></g>`).join('');
+  const crowd = [70, 122, 176, 232, 288, 340, 384].map((x, i) => `<g class="head" style="animation-delay:${-i * .37}s"><path d="M${x - 27} 380q0-32 27-32t27 32z" fill="#22030f"/><circle cx="${x}" cy="337" r="${13 + i % 3}" fill="#22030f"/></g>`).join('');
+  const skin = '#b5704a', glove = '#ff7fa8';
+  const singer = `<g transform="translate(226 316) scale(1.16)">
+    <ellipse rx="82" ry="13" fill="#ffe9b0" opacity=".55"/><ellipse cx="4" cy="1" rx="50" ry="7" fill="#5a2114" opacity=".6"/>
+    <g class="body">
+      <path d="M-4-184q-36 0-38 34-2 26 14 36h48q18-10 15-37-3-33-39-33z" fill="#2b0d18"/>
+      <path d="M-20-116Q-27-88-17-68-24-28-54 0H56Q26-28 19-68 27-90 20-116 0-104-20-116z" fill="#22b9ad"/>
+      <path d="M20-116Q27-90 19-68 26-28 56 0H20Q14-60 6-109 14-112 20-116z" fill="#13857f"/>
+      <path d="M-17-68Q0-60 19-68L18-75Q0-67-16-75z" fill="#ffc93c"/>
+      <g fill="#d9fffb">${[[-9, -96], [2, -88], [-6, -50], [6, -40], [-18, -26], [0, -20], [-32, -8], [14, -6], [-8, -6], [30, -12]].map(([x, y], i) => `<circle class="bulb" style="animation-delay:${-i * .31}s" cx="${x}" cy="${y}" r="1.900"/>`).join('')}</g>
+      <path d="M-7-136H7V-113Q0-106-7-113z" fill="#965636"/><path d="M-19-116Q0-122 19-116 8-104 0-104T-19-116z" fill="${skin}"/>
+      <g transform="translate(17 -112)"><g class="arm"><path d="M0 0L30-14" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><path d="M30-14L46-54" stroke="${glove}" stroke-width="10" stroke-linecap="round"/><path d="M46-54l-6-11M46-54l1-13M46-54l8-9" stroke="${glove}" stroke-width="4.500" stroke-linecap="round"/></g></g>
+      <g transform="translate(0 -132)"><g class="face"><ellipse cx="-3" cy="-20" rx="19" ry="22" fill="${skin}"/>
+        <path d="M-22-24Q-20-48 2-45 22-42 18-14 14-32-2-35-16-35-22-24z" fill="#2b0d18"/>
+        <path d="M-16-21q4 4 8 0M1-21q4 4 8 0" fill="none" stroke="#2b0d18" stroke-width="2.500" stroke-linecap="round"/><path d="M-17-28q5-4 9-1M1-29q5-3 9 1" fill="none" stroke="#2b0d18" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="-15" cy="-13" r="3.500" fill="#e2364f" opacity=".5"/><circle cx="9" cy="-13" r="3.500" fill="#e2364f" opacity=".5"/>
+        <g transform="translate(-4 -9)"><g class="mouth"><ellipse rx="6" ry="7" fill="#5a0a1c"/><ellipse cy="4" rx="3.500" ry="2.500" fill="#ff7fa8"/><ellipse rx="6" ry="7" fill="none" stroke="#e2364f" stroke-width="2.200"/></g></g>
+        <circle cx="17" cy="-7" r="3.500" fill="#ffc93c"/><path d="M12-48q8-12 17-5 5 10-6 13 2 9-8 8-8-5-3-16z" fill="#e2364f"/></g></g>
+    </g>
+    <path d="M-46 0V-122" stroke="#ffe9b0" stroke-width="4"/><path d="M-62 2q16-10 32 0z" fill="#c99a3a"/>
+    <g transform="translate(-44 -130) rotate(14)"><rect x="-9" y="-16" width="18" height="26" rx="9" fill="#f4f1ea"/><path d="M-9-7H9M-9-1H9M-4-15V9M4-15V9" stroke="#8b8794" stroke-width="2"/><rect x="-10" y="4" width="20" height="5" rx="2" fill="#c99a3a"/></g>
+    <path d="M-17-112L-34-84" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><path d="M-34-84L-46-106" stroke="${glove}" stroke-width="10" stroke-linecap="round"/><circle cx="-46" cy="-107" r="6.500" fill="${glove}"/></g>`;
+  return `<svg class="scene" viewBox="0 0 440 376" role="img" aria-label="A singer in a sparkling gown performing on a theatre stage as the curtains open">
+    <defs><clipPath id="arch"><path d="${arch}V380H34z"/></clipPath><linearGradient id="night" x2="0" y2="1"><stop stop-color="#2a1050"/><stop offset="1" stop-color="#b23a7c"/></linearGradient><linearGradient id="ray" x2="0" y2="1"><stop stop-color="#fff3c4" stop-opacity=".75"/><stop offset="1" stop-color="#fff3c4" stop-opacity=".12"/></linearGradient></defs>
+    <g clip-path="url(#arch)"><path d="M0 0H440V380H0z" fill="url(#night)"/>${stars}
+      <path d="M0 288H440V380H0z" fill="#a04c2a"/><path d="M0 288H440v5H0zM0 306H440v2H0zM0 328H440v2H0z" fill="#6e2d18"/>
+      <g transform="translate(120 10)"><g class="beam"><path d="M-8 0H8L170 310H50z" fill="url(#ray)"/></g></g>
+      <g transform="translate(320 10)"><g class="beam two"><path d="M-8 0H8L-40 310H-160z" fill="url(#ray)"/></g></g>
+      ${singer}${drape(0)}${drape(1)}${swags}<path d="M0 366H440V380H0z" fill="#22030f"/>${crowd}</g>
+    <path d="${arch}" fill="none" stroke="#c99a3a" stroke-width="20"/><path d="${arch}" fill="none" stroke="#8a5a1c" stroke-width="3" transform="translate(220 0) scale(.95 1) translate(-220 8)"/>
+    <g fill="none" stroke="#fffbe9" stroke-width="8" stroke-linecap="round"><path class="bulb" d="${arch}" stroke-dasharray="0 36"/><path class="bulb" style="animation-delay:-.6s" d="${arch}" stroke-dasharray="0 36" stroke-dashoffset="18"/></g>
+    <path d="M14 340h40v36H14zM386 340h40v36h-40z" fill="#c99a3a"/><path d="M10 336h48v9H10zM382 336h48v9h-48z" fill="#ffdf8f"/>
+    ${notes}</svg>`;
 }
 
 /* ---------- confetti ---------- */
@@ -223,7 +257,7 @@ function wireHead(){
 }
 function home(){
   app.style.removeProperty('--c');
-  app.innerHTML = `<div class="home"><h1 tabindex="-1">Musical Impersonation</h1>${wheel()}<nav class="menu" aria-label="Games">${
+  app.innerHTML = `<div class="home"><h1 tabindex="-1">Musical Impersonation</h1>${stage()}<nav class="menu" aria-label="Games">${
     Object.keys(NAMES).map(k => `<button class="ticket" id="go-${k}" style="--c:${COLS[k]}">${icon[k]}${NAMES[k]}</button>`).join('')}</nav></div>`;
   Object.keys(NAMES).forEach(k => $('#go-' + k).onclick = () => { note(700); note(930, .08); location.hash = k });
 }

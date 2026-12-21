@@ -3,7 +3,7 @@
 const CACHE = 'musical-impersonation';
 const FILES = ['./', 'data.js', 'icon.png', 'manifest.json'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
-const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Chango&family=Fredoka:wght@500;600&display=swap'; // same as in index.html
+const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Limelight&family=Fredoka:wght@500;600&display=swap'; // same as in index.html
 
 async function saveFonts(cache) {
   const res = await fetch(FONT_CSS);
