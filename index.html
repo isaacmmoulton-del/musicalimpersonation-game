@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<link href="https://fonts.googleapis.com/css2?family=Chango&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Fredoka:wght@500;600&display=swap" rel="stylesheet" crossorigin>
 <style>
 :root{color-scheme:dark;--maroon:#6d0f24;--deep:#430614;--cream:#fff3d6;--gold:#ffc93c;--teal:#2ed3c6;--pink:#ff7fa8;--ink:#3a0511;--ok:#7be08a;--bad:#ff6b57;
 --show:Chango,"Arial Black",sans-serif;--c:var(--gold)}
@@ -352,6 +352,7 @@ function route(e){
   scrollTo(0, 0);
   if (e) $('h1').focus({ preventScroll: true });
 }
+if ('serviceWorker' in navigator) try { navigator.serviceWorker.register('sw.js').catch(() => {}) } catch {}
 addEventListener('hashchange', route);
 route();
 }
